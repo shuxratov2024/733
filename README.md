@@ -1,6 +1,6 @@
 # 733.uz — Amir Shukhratov portfolio
 
-Three.js asosidagi 3D portfolio sayt va kontakt formasi.
+Three.js asosidagi 3D portfolio sayt.
 
 ## Ishga tushirish
 
@@ -8,13 +8,8 @@ Three.js asosidagi 3D portfolio sayt va kontakt formasi.
 npm install
 npm run dev      # lokal ishlab chiqish (Vite)
 npm run build    # dist/ ga yig'ish
-npm start        # server.js: dist/ ni beradi + /api/contact
+npm start        # server.js: dist/ ni beradi
 ```
-
-## Kontakt formasi
-
-`.env.example` dan `.env` yarating. `TG_BOT_TOKEN` va `TG_CHAT_ID` to'ldirilsa, xabarlar Telegramga keladi.
-Har bir xabar `data/messages.jsonl` ga ham yoziladi.
 
 ## Deploy (server)
 
