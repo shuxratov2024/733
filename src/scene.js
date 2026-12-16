@@ -187,14 +187,14 @@ export function initScene(canvas) {
     { x: -3.2, y: 0.2, s: 0.8 }, // about
     { x: 0.0, y: 0.0, s: 1.45 }, // stack (behind, big)
     { x: 3.4, y: -0.2, s: 0.75 },// projects
-    { x: -3.0, y: 0.0, s: 0.9 }, // contact
+    { x: 3.3, y: -0.3, s: 0.85 }, // contact (form ortida)
   ];
   const mobileKeys = [
-    { x: 0.0, y: 1.6, s: 0.72 },
+    { x: 0.0, y: 2.25, s: 0.5 },
     { x: 0.0, y: 0.0, s: 0.6 },
     { x: 0.0, y: 0.0, s: 0.9 },
     { x: 0.0, y: 0.0, s: 0.55 },
-    { x: 0.0, y: -0.5, s: 0.6 },
+    { x: 0.0, y: -1.2, s: 0.5 },
   ];
   let scrollP = 0;
   const onScroll = () => {

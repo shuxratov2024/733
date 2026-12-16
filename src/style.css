@@ -76,6 +76,7 @@ main, .footer { position: relative; z-index: 2; }
 
 /* Hero */
 .hero {
+  position: relative;
   min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
   padding: 120px clamp(20px, 7vw, 120px) 80px;
@@ -222,6 +223,10 @@ body.ready .hero > *:not(.hero-title) { opacity: 1; transform: none; }
   body { font-size: 16px; }
   .nav nav a:not(.nav-cta) { display: none; }
   .section { padding-block: 84px; }
+  .hero { justify-content: flex-end; padding-bottom: 96px; }
+  .hero-actions { flex-wrap: nowrap; gap: 10px; }
+  .hero-actions .btn { padding: 14px 18px; font-size: .9rem; white-space: nowrap; }
+  .scroll-hint { display: none; }
   .stack-grid, .stats { grid-template-columns: 1fr 1fr; }
   .about-text, .form, .project { padding: 26px 22px; }
   .link { grid-template-columns: 84px 1fr auto; padding: 16px 18px; }
