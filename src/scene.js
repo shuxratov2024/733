@@ -207,7 +207,13 @@ export function initScene(canvas) {
   const target = { x: 0, y: 0, s: 1 };
   const current = { x: desktopKeys[0].x, y: 0, s: 1 };
   function sample(p) {
-    const keys = isMobile() ? mobileKeys : desktopKeys;
+    let keys = desktopKeys;
+    if (isMobile()) {
+      // shorter phones: shrink and lift the object so it stays above the hero text
+      const h = Math.min(1, window.innerHeight / 844);
+      keys = mobileKeys.slice();
+      keys[0] = { x: 0, y: 2.25 + (1 - h) * 1.5, s: 0.5 * h * h };
+    }
     const f = p * (keys.length - 1);
     const i = Math.min(Math.floor(f), keys.length - 2);
     let t = f - i;

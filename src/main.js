@@ -1,5 +1,8 @@
 import './style.css';
 import { initScene } from './scene.js';
+import { initI18n } from './i18n.js';
+
+initI18n();
 
 document.getElementById('year').textContent = new Date().getFullYear();
 

@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amir Shukhratov — Full-Stack JS Developer | 733.uz</title>
-  <meta name="description" content="Amir Shukhratov — Urganchlik Full-Stack JavaScript dasturchi. Telegram botlar, API integratsiyalar, biznes avtomatizatsiyasi va veb-platformalar." />
+  <meta name="description" content="Amir Shukhratov — Full-Stack JavaScript developer from Urgench, Uzbekistan. Telegram bots, API integrations, business automation and web platforms." />
   <meta name="theme-color" content="#05060a" />
   <meta property="og:title" content="Amir Shukhratov — Full-Stack JS Developer" />
-  <meta property="og:description" content="Telegram botlar, API integratsiyalar va biznes avtomatizatsiyasi. 733.uz" />
+  <meta property="og:description" content="Telegram bots, API integrations and business automation. 733.uz" />
   <meta property="og:url" content="https://733.uz" />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://733.uz" />
+  <link rel="alternate" hreflang="en" href="https://733.uz/?lang=en" />
+  <link rel="alternate" hreflang="ru" href="https://733.uz/?lang=ru" />
+  <link rel="alternate" hreflang="uz" href="https://733.uz/?lang=uz" />
+  <link rel="alternate" hreflang="x-default" href="https://733.uz/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet" />
 </head>
 <body>
   <canvas id="webgl" aria-hidden="true"></canvas>
@@ -26,31 +30,36 @@
   </div>
 
   <header class="nav">
-    <a href="#top" class="logo" aria-label="Bosh sahifa">733<span>.uz</span></a>
+    <a href="#top" class="logo" data-i18n-aria="nav.home" aria-label="Home">733<span>.uz</span></a>
     <nav>
-      <a href="#about">Men haqimda</a>
-      <a href="#stack">Stek</a>
-      <a href="#projects">Loyihalar</a>
-      <a href="#contact" class="nav-cta">Bog'lanish</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uz">UZ</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero" id="top">
-      <p class="eyebrow mono"><span class="dot"></span> Yangi loyihalar uchun ochiqman</p>
+      <p class="eyebrow mono"><span class="dot"></span> <span data-i18n="hero.eyebrow">Open to new projects</span></p>
       <h1 class="hero-title">
         <span class="line"><span>Amir</span></span>
         <span class="line"><span class="outline">Shukhratov</span></span>
       </h1>
       <p class="hero-role mono">{ Full-Stack JavaScript Developer }</p>
-      <p class="hero-lead">
-        Biznes jarayonlarini avtomatlashtiraman: murakkab Telegram botlar,
-        API integratsiyalar va tez ishlaydigan veb-platformalar quraman.
+      <p class="hero-lead" data-i18n="hero.lead">
+        I automate business processes: I build complex Telegram bots,
+        API integrations and fast web platforms.
       </p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Loyihalarni ko'rish</a>
-        <a href="https://t.me/ash919" target="_blank" rel="noopener" class="btn btn-ghost">Telegram'da yozish →</a>
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">View projects</a>
+        <a href="https://t.me/ash919" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero.cta2">Message on Telegram →</a>
       </div>
       <div class="scroll-hint mono" aria-hidden="true"><span></span> scroll</div>
     </section>
@@ -59,28 +68,27 @@
     <section class="section about" id="about">
       <div class="section-head reveal">
         <span class="mono idx">01</span>
-        <h2>Men haqimda</h2>
+        <h2 data-i18n="about.title">About me</h2>
       </div>
       <div class="about-grid">
         <div class="glass about-text reveal">
-          <p>
-            Men <strong>Urganch</strong>dan bo'lgan dasturchiman. Asosiy yo'nalishim — <strong>Node.js</strong> va
-            <strong>React</strong> asosida real biznes muammolarini hal qiluvchi tizimlar qurish.
+          <p data-i18n-html="about.p1">
+            I'm a developer from <strong>Urgench, Uzbekistan</strong>. My focus is building systems on
+            <strong>Node.js</strong> and <strong>React</strong> that solve real business problems.
           </p>
-          <p>
-            Taksopark boshqaruvi, to'lov tizimlari integratsiyasi, OCR orqali hujjatlarni avtomatik o'qish,
-            sun'iy intellektli botlar — bularning barchasini noldan yozib, o'z serverlarimda
-            <strong>Linux + Nginx + PM2</strong> bilan ishlatib kelaman.
+          <p data-i18n-html="about.p2">
+            Taxi fleet management, payment system integrations, automatic document reading with OCR —
+            I write all of it from scratch and run it on my own servers with <strong>Linux + Nginx + PM2</strong>.
           </p>
-          <p>
-            G'oyadan tortib deploy va monitoringgacha — butun jarayonni o'zim olib boraman.
+          <p data-i18n="about.p3">
+            From the first idea to deployment and monitoring — I handle the whole process myself.
           </p>
         </div>
         <div class="stats reveal">
-          <div class="glass stat"><b data-count="10">0</b><span>+ ishlab turgan bot va servis</span></div>
-          <div class="glass stat"><b data-count="5">0</b><span>+ tashqi API integratsiyasi</span></div>
-          <div class="glass stat"><b data-count="24">0</b><span>/7 serverda ishlaydigan tizimlar</span></div>
-          <div class="glass stat"><b>∞</b><span>yangi narsa o'rganishga qiziqish</span></div>
+          <div class="glass stat"><b data-count="10">0</b><span data-i18n="stat.1">+ bots and services in production</span></div>
+          <div class="glass stat"><b data-count="5">0</b><span data-i18n="stat.2">+ third-party API integrations</span></div>
+          <div class="glass stat"><b data-count="24">0</b><span data-i18n="stat.3">/7 systems running on my servers</span></div>
+          <div class="glass stat"><b>∞</b><span data-i18n="stat.4">curiosity for learning new things</span></div>
         </div>
       </div>
     </section>
@@ -89,7 +97,7 @@
     <section class="section stack" id="stack">
       <div class="section-head reveal">
         <span class="mono idx">02</span>
-        <h2>Texnologiyalar</h2>
+        <h2 data-i18n="stack.title">Tech stack</h2>
       </div>
       <div class="stack-grid">
         <div class="glass stack-card reveal">
@@ -101,7 +109,7 @@
           <ul><li>JavaScript ES6+</li><li>React</li><li>Next.js</li><li>Three.js</li><li>HTML / CSS</li></ul>
         </div>
         <div class="glass stack-card reveal">
-          <h3 class="mono">// integratsiyalar</h3>
+          <h3 class="mono" data-i18n="stack.integrations">// integrations</h3>
           <ul><li>Telegram Bot API</li><li>Yandex Fleet API</li><li>Paynet API</li><li>Google Cloud Vision</li><li>AI / LLM API</li></ul>
         </div>
         <div class="glass stack-card reveal">
@@ -115,40 +123,32 @@
     <section class="section projects" id="projects">
       <div class="section-head reveal">
         <span class="mono idx">03</span>
-        <h2>Tanlangan loyihalar</h2>
+        <h2 data-i18n="projects.title">Selected projects</h2>
       </div>
       <div class="project-list">
-        <article class="glass project reveal" data-tilt>
-          <div class="project-top"><span class="mono">01 — 2026</span><span class="tag-live">ishlamoqda</span></div>
-          <h3>Park Pegas Avtomatizatsiyasi</h3>
-          <p>Taksopark faoliyatini boshqarish tizimi. Yandex Fleet va Paynet integratsiyasi orqali haydovchilar balansi
-            avtomatik to'ldiriladi, tranzaksiyalar monitoring qilinadi va haydovchilarga Telegram orqali bildirishnomalar boradi.</p>
+        <article class="glass project project-featured reveal" data-tilt>
+          <div class="project-top"><span class="mono">01 — 2026</span><span class="tag-live" data-i18n="projects.live">live</span></div>
+          <h3 data-i18n="p1.title">Park Pegas Automation</h3>
+          <p data-i18n="p1.desc">A management system for a taxi fleet. Through Yandex Fleet and Paynet integrations, driver balances
+            are topped up automatically, transactions are monitored, and drivers get notifications via Telegram.</p>
           <ul class="tags mono"><li>Node.js</li><li>Yandex Fleet API</li><li>Paynet API</li><li>Telegram</li></ul>
         </article>
 
         <article class="glass project reveal" data-tilt>
-          <div class="project-top"><span class="mono">02 — 2026</span><span class="tag-live">ishlamoqda</span></div>
+          <div class="project-top"><span class="mono">02 — 2026</span><span class="tag-live" data-i18n="projects.live">live</span></div>
           <h3>Swaply</h3>
-          <p>Odamlar o'z ko'nikmalarini pulsiz almashtiradigan platforma: "men senga dizayn o'rgataman — sen menga ingliz tili".
-            Frontend, API va admin panel bilan to'liq ishlab chiqilgan va serverda ishlab turgan veb-ilova.</p>
+          <p data-i18n="p2.desc">A platform where people exchange skills for free: "I'll teach you design — you teach me English".
+            A complete web app with frontend, API and admin panel, running in production.</p>
           <ul class="tags mono"><li>Next.js</li><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
           <a class="project-link" href="https://swaply.uz" target="_blank" rel="noopener">swaply.uz ↗</a>
         </article>
 
         <article class="glass project reveal" data-tilt>
-          <div class="project-top"><span class="mono">03 — 2026</span><span class="tag-live">ishlamoqda</span></div>
+          <div class="project-top"><span class="mono">03 — 2026</span><span class="tag-live" data-i18n="projects.live">live</span></div>
           <h3>Auto-Reg Vision</h3>
-          <p>Haydovchilarni avtomatik ro'yxatdan o'tkazuvchi tizim. Google Cloud Vision (OCR) yordamida hujjat
-            rasmlaridan ma'lumotlarni o'qib, to'g'ridan-to'g'ri Yandex bazasiga kiritadi — qo'lda kiritish kerak emas.</p>
+          <p data-i18n="p3.desc">Automatic driver registration. Using Google Cloud Vision (OCR), it reads data from document photos
+            and enters it straight into the Yandex database — no manual typing needed.</p>
           <ul class="tags mono"><li>React</li><li>Google Vision API</li><li>Axios</li></ul>
-        </article>
-
-        <article class="glass project reveal" data-tilt>
-          <div class="project-top"><span class="mono">04 — 2026</span><span class="tag-live">ishlamoqda</span></div>
-          <h3>Xon AI <span class="muted">(@xon52)</span></h3>
-          <p>Sun'iy intellektga asoslangan aqlli Telegram bot. Foydalanuvchilar bilan tabiiy muloqot qiladi,
-            savollarga javob beradi va texnik yordam ko'rsatadi.</p>
-          <ul class="tags mono"><li>Node-Telegram-Bot-API</li><li>Express</li><li>AI</li></ul>
         </article>
       </div>
     </section>
@@ -157,11 +157,11 @@
     <section class="section contact" id="contact">
       <div class="section-head reveal">
         <span class="mono idx">04</span>
-        <h2>Keling, birga qilamiz</h2>
+        <h2 data-i18n="contact.title">Let's build together</h2>
       </div>
       <div class="contact-grid">
         <div class="contact-info reveal">
-          <p class="contact-lead">Loyiha, hamkorlik yoki shunchaki savol bormi? Telegram'da yozing — tez javob beraman.</p>
+          <p class="contact-lead" data-i18n="contact.lead">Have a project, a collaboration idea or just a question? Message me on Telegram — I reply fast.</p>
           <div class="links">
             <a class="glass link" href="https://t.me/ash919" target="_blank" rel="noopener">
               <span class="mono">Telegram</span><b>@ash919</b><i>↗</i>
@@ -177,14 +177,13 @@
             </a>
           </div>
         </div>
-
       </div>
     </section>
   </main>
 
   <footer class="footer mono">
     <span>© <span id="year"></span> Amir Shukhratov</span>
-    <span>733.uz — Urganch, O'zbekiston</span>
+    <span data-i18n="footer.loc">733.uz — Urgench, Uzbekistan</span>
   </footer>
 
   <script type="module" src="/src/main.js"></script>
