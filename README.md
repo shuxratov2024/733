@@ -1,6 +1,11 @@
 # 733.uz — Amir Shukhratov portfolio
 
-Three.js asosidagi 3D portfolio sayt. Tillar: English (asosiy), Русский, O'zbek — matnlar `src/i18n.js` da.
+Three.js'da yasalgan kichik Xorazm shahri: har bir bino bitta loyiha, mehmon taksini haydab loyihalarni ochadi.
+
+- `src/city.js` — 3D shahar, taksi, kun va tun
+- `src/i18n.js` — barcha matnlar: English (asosiy), Русский, O'zbek
+- `src/main.js` — panel, haydash, Telegram xabarini yig'ish, Swaply holati
+- `server.js` — `dist/` ni beradi, `/api/status` Swaply ishlayotganini tekshiradi
 
 ## Ishga tushirish
 
