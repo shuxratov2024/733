@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amir Shukhratov, full-stack JavaScript developer</title>
   <meta name="description" content="Amir Shukhratov, full-stack JavaScript developer from Urgench, Uzbekistan. Telegram bots, API integrations, business automation and web platforms." />
-  <meta name="theme-color" content="#c5e6e8" />
+  <meta name="theme-color" content="#d9dddb" />
   <meta property="og:title" content="Amir Shukhratov, full-stack JavaScript developer" />
-  <meta property="og:description" content="Telegram bots, API integrations and business automation. Drive a taxi through a small town to see the projects." />
+  <meta property="og:description" content="Telegram bots, API integrations and web platforms." />
   <meta property="og:url" content="https://733.uz" />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://733.uz" />
@@ -18,178 +18,69 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap" rel="stylesheet" />
-  <script>try{if(localStorage.getItem('theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;800&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <header class="top">
-    <a href="#town" class="plate" data-i18n-aria="nav.home" aria-label="Back to the top">733.uz</a>
-    <nav>
-      <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#brief" data-i18n="nav.brief">Start a project</a>
-    </nav>
-    <div class="tools">
-      <div class="langs" role="group" data-i18n-aria="nav.lang" aria-label="Language">
-        <button type="button" data-lang="en">En</button>
-        <button type="button" data-lang="ru">Ру</button>
-        <button type="button" data-lang="uz">Oʻz</button>
-      </div>
-      <button type="button" class="theme" id="theme" aria-label="Switch to night"><i></i></button>
-    </div>
-  </header>
+  <h1><a href="/" data-to="home">Amir Shukhratov</a></h1>
 
-  <main>
-    <section class="town" id="town">
-      <canvas id="city" role="img" data-i18n-aria="city.label" aria-label="Small 3D town where each building is one of the projects"></canvas>
+  <div class="langs" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+    <button type="button" data-lang="en">En</button>
+    <button type="button" data-lang="ru">Ру</button>
+    <button type="button" data-lang="uz">Oʻz</button>
+  </div>
 
-      <div class="signs" id="signs">
-        <button type="button" data-site="pegas" data-i18n="pegas.name">Park Pegas</button>
-        <button type="button" data-site="swaply" data-i18n="swaply.name">Swaply</button>
-        <button type="button" data-site="vision" data-i18n="vision.name">Auto-Reg Vision</button>
-        <button type="button" data-site="contact" data-i18n="city.contact">Contact</button>
-      </div>
+  <div class="stage"><canvas id="wall" role="img" data-i18n-aria="wall.label" aria-label="A wall of pins that shows a picture of the current section in relief"></canvas></div>
 
-      <div class="intro">
-        <h1>Amir Shukhratov</h1>
-        <p class="lead" data-i18n="hero.lead">Full-stack JavaScript developer from Urgench. I build Telegram bots, API integrations and web platforms that take routine work off people.</p>
-        <div class="actions">
-          <button type="button" class="btn btn-taxi" id="drive" data-i18n="hero.drive">Drive the taxi</button>
-          <a href="#brief" class="btn btn-line" data-i18n="hero.brief">Describe your project</a>
-        </div>
-      </div>
-      <p class="hint" data-i18n="hero.hint">Each building is a project. Pick one and the taxi will go there.</p>
+  <nav class="index" data-i18n-aria="nav.label" aria-label="Sections">
+    <a href="#pegas" data-to="pegas">Park Pegas</a>
+    <a href="#swaply" data-to="swaply">Swaply</a>
+    <a href="#vision" data-to="vision">Auto-Reg Vision</a>
+    <a href="#about" data-to="about" data-i18n="nav.about">About</a>
+    <a href="#contact" data-to="contact" data-i18n="nav.contact">Contact</a>
+  </nav>
 
-      <div class="cockpit" id="cockpit" hidden>
-        <div class="cockpit-info">
-          <p id="drive-help"></p>
-          <p class="found" id="found" role="status"></p>
-        </div>
-        <button type="button" class="btn btn-line" id="exit" data-i18n="drive.exit">Leave the taxi</button>
-        <button type="button" class="btn btn-taxi" id="open-near" hidden></button>
-        <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+  <main class="views" aria-live="polite">
+    <section class="view on" id="home" data-view>
+      <p data-i18n="home.text">Full-stack JavaScript developer from Urgench. I build Telegram bots, API integrations and web platforms.</p>
+      <div class="side">
+        <p class="type" data-i18n="home.type">Type any word and the pins will spell it.</p>
+        <p class="touch" data-i18n="home.touch">Touch the pins. Swipe to see the next picture.</p>
       </div>
     </section>
-
-    <section class="projects wrap" id="projects">
-      <h2 data-i18n="projects.title">What I have built</h2>
-      <article class="project" id="project-pegas">
-        <h3 data-i18n="pegas.name">Park Pegas</h3>
-        <div class="project-body" data-body="pegas">
-          <p class="project-desc" data-i18n="pegas.desc">Runs the daily work of a taxi fleet. Payments reach driver balances without an operator, transactions are watched, and drivers hear about it in Telegram.</p>
-          
-          <ol class="flow" data-i18n-aria="projects.flow" aria-label="How it works">
-            <li data-i18n="pegas.f1">A driver pays through Paynet</li>
-            <li data-i18n="pegas.f2">The balance is topped up in Yandex Fleet</li>
-            <li data-i18n="pegas.f3">The driver gets a Telegram message</li>
-          </ol>
-          <p class="built"><span data-i18n="projects.stack">Built with</span>: Node.js, Yandex Fleet API, Paynet API, Telegram</p>
-          <p class="project-actions">
-            <button type="button" class="text-link" data-ride="pegas" data-i18n="projects.ride">Show in the town</button>
-            
-          </p>
-        </div>
-      </article>
-      <article class="project" id="project-swaply">
-        <h3 data-i18n="swaply.name">Swaply</h3>
-        <div class="project-body" data-body="swaply">
-          <p class="project-desc" data-i18n="swaply.desc">A place where people trade skills instead of money: I teach you design, you teach me English. I built the site, the API and the admin panel.</p>
-          <p class="status" data-status hidden></p>
-          <ol class="flow" data-i18n-aria="projects.flow" aria-label="How it works">
-            <li data-i18n="swaply.f1">Say what you can teach</li>
-            <li data-i18n="swaply.f2">Find someone who teaches what you need</li>
-            <li data-i18n="swaply.f3">Swap lessons for free</li>
-          </ol>
-          <p class="built"><span data-i18n="projects.stack">Built with</span>: Next.js, React, Node.js, MongoDB</p>
-          <p class="project-actions">
-            <button type="button" class="text-link" data-ride="swaply" data-i18n="projects.ride">Show in the town</button>
-            <a class="text-link" href="https://swaply.uz" target="_blank" rel="noopener" data-i18n="swaply.visit">Open swaply.uz</a>
-          </p>
-        </div>
-      </article>
-      <article class="project" id="project-vision">
-        <h3 data-i18n="vision.name">Auto-Reg Vision</h3>
-        <div class="project-body" data-body="vision">
-          <p class="project-desc" data-i18n="vision.desc">Registers new taxi drivers from photos of their documents, so nobody has to retype names and numbers by hand.</p>
-          
-          <ol class="flow" data-i18n-aria="projects.flow" aria-label="How it works">
-            <li data-i18n="vision.f1">Someone uploads a photo of a document</li>
-            <li data-i18n="vision.f2">Google Cloud Vision reads the text</li>
-            <li data-i18n="vision.f3">The data goes into the Yandex database</li>
-          </ol>
-          <p class="built"><span data-i18n="projects.stack">Built with</span>: React, Google Cloud Vision, Axios</p>
-          <p class="project-actions">
-            <button type="button" class="text-link" data-ride="vision" data-i18n="projects.ride">Show in the town</button>
-            
-          </p>
-        </div>
-      </article>
+    <section class="view" id="pegas" data-view>
+      <h2 class="sr">Park Pegas</h2>
+      <p data-i18n="pegas.text">Software that runs a taxi fleet. A driver pays through Paynet, the balance is topped up in Yandex Fleet, and a message arrives in Telegram. No operator in between.</p>
+      <p class="side">Node.js, Yandex Fleet, Paynet, Telegram</p>
     </section>
-
-    <section class="about wrap" id="about">
-      <div class="about-text">
-        <h2 data-i18n="about.title">One person from idea to server</h2>
-        <p data-i18n="about.p1">I work mostly with Node.js and React. I write the code, connect the outside services, put it on a Linux server and keep an eye on it after launch.</p>
-        <p data-i18n="about.p2">This site runs on the same server as my other projects.</p>
-      </div>
-      <dl class="stack">
-        <div><dt data-i18n="stack.back">Back end</dt><dd>Node.js, Express, REST API, MongoDB, webhooks</dd></div>
-        <div><dt data-i18n="stack.front">Front end</dt><dd>JavaScript, React, Next.js, Three.js, HTML and CSS</dd></div>
-        <div><dt data-i18n="stack.api">Integrations</dt><dd>Telegram, Yandex Fleet, Paynet, Google Cloud Vision, AI models</dd></div>
-        <div><dt data-i18n="stack.ops">Servers</dt><dd>Ubuntu, Nginx, PM2, SSL, Git</dd></div>
-      </dl>
-    </section>
-
-    <section class="brief" id="brief">
-      <div class="wrap brief-grid">
-        <form id="brief-form">
-          <h2 data-i18n="brief.title">Tell me what you need</h2>
-          <p class="brief-lead" data-i18n="brief.lead">Choose a few options. They turn into a message you can send me on Telegram.</p>
-          <fieldset><legend data-i18n="brief.type">What should I build?</legend>
-            <label class="opt"><input type="radio" name="type" value="bot" checked /><span data-i18n="brief.bot">A Telegram bot</span></label><label class="opt"><input type="radio" name="type" value="web" /><span data-i18n="brief.web">A website or web app</span></label><label class="opt"><input type="radio" name="type" value="auto" /><span data-i18n="brief.auto">Automation for a business</span></label><label class="opt"><input type="radio" name="type" value="api" /><span data-i18n="brief.api">An integration between services</span></label>
-          </fieldset>
-          <fieldset><legend data-i18n="brief.with">What should it include?</legend>
-            <label class="opt"><input type="checkbox" name="with" value="pay" /><span data-i18n="brief.pay">Payments</span></label><label class="opt"><input type="checkbox" name="with" value="admin" /><span data-i18n="brief.admin">Admin panel</span></label><label class="opt"><input type="checkbox" name="with" value="ocr" /><span data-i18n="brief.ocr">Reading documents</span></label><label class="opt"><input type="checkbox" name="with" value="ai" /><span data-i18n="brief.ai">AI answers</span></label><label class="opt"><input type="checkbox" name="with" value="langs" /><span data-i18n="brief.langs">Several languages</span></label>
-          </fieldset>
-          <fieldset><legend data-i18n="brief.when">When do you need it?</legend>
-            <label class="opt"><input type="radio" name="when" value="asap" /><span data-i18n="brief.asap">As soon as possible</span></label><label class="opt"><input type="radio" name="when" value="month" checked /><span data-i18n="brief.month">Within a month</span></label><label class="opt"><input type="radio" name="when" value="later" /><span data-i18n="brief.later">No rush</span></label>
-          </fieldset>
-          <label class="note"><span data-i18n="brief.note">Anything else? (optional)</span>
-            <textarea name="note" rows="3" maxlength="600" data-i18n-ph="brief.notePh" placeholder="For example: we have 40 drivers and count everything in Excel"></textarea>
-          </label>
-        </form>
-        <aside class="message">
-          <h3 data-i18n="brief.preview">Your message</h3>
-          <p class="bubble" id="bubble"></p>
-          <div class="actions">
-            <a class="btn btn-taxi" id="send" href="https://t.me/ash919" target="_blank" rel="noopener" data-i18n="brief.send">Open in Telegram</a>
-            <button type="button" class="btn btn-line" id="copy" data-i18n="brief.copy">Copy text</button>
-          </div>
-          <p class="copy-status" id="copy-status" role="status"></p>
-        </aside>
+    <section class="view" id="swaply" data-view>
+      <h2 class="sr">Swaply</h2>
+      <p data-i18n="swaply.text">A place where people trade skills instead of money: I teach you design, you teach me English. I built the site, the API and the admin panel.</p>
+      <div class="side">
+        <p>Next.js, React, Node.js, MongoDB</p>
+        <a href="https://swaply.uz" target="_blank" rel="noopener">swaply.uz</a>
       </div>
     </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <h2 data-i18n="contact.title">Write to me</h2>
-        <p data-i18n="contact.lead">Telegram is the quickest way to reach me.</p>
-        <ul class="links">
-        <li><a href="https://t.me/ash919" target="_blank" rel="noopener"><span>Telegram</span> <b>@ash919</b></a></li>
-        <li><a href="https://github.com/shuxratov2024" target="_blank" rel="noopener"><span>GitHub</span> <b>shuxratov2024</b></a></li>
-        <li><a href="https://x.com/uzb666" target="_blank" rel="noopener"><span>X</span> <b>@uzb666</b></a></li>
-        <li><a href="https://www.linkedin.com/in/amir-shukhratov" target="_blank" rel="noopener"><span>LinkedIn</span> <b>amir-shukhratov</b></a></li>
-        </ul>
-        <footer><span>Amir Shukhratov, <span id="year"></span></span> <span id="clock"></span></footer>
-      </div>
+    <section class="view" id="vision" data-view>
+      <h2 class="sr">Auto-Reg Vision</h2>
+      <p data-i18n="vision.text">Registers taxi drivers from a photo of their documents. Google Cloud Vision reads the text and the data goes straight into Yandex.</p>
+      <p class="side">React, Google Cloud Vision</p>
+    </section>
+    <section class="view" id="about" data-view>
+      <h2 class="sr" data-i18n="nav.about">About</h2>
+      <p data-i18n="about.text">I write the code, connect the outside services, put it on a Linux server and look after it once it is live. This site runs on that same server.</p>
+      <p class="side">Node.js, Express, MongoDB, React, Next.js, Three.js, Nginx, PM2</p>
+    </section>
+    <section class="view" id="contact" data-view>
+      <h2 class="sr" data-i18n="nav.contact">Contact</h2>
+      <p data-i18n="contact.text">Telegram is the quickest way to reach me.</p>
+      <ul class="side">
+        <li><a href="https://t.me/ash919" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://github.com/shuxratov2024" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://x.com/uzb666" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.linkedin.com/in/amir-shukhratov" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
     </section>
   </main>
-
-  <dialog class="panel" id="panel" aria-labelledby="panel-title">
-    <h2 id="panel-title"></h2>
-    <div id="panel-body"></div>
-    <button type="button" class="btn btn-line" id="panel-close" data-i18n="panel.close">Close</button>
-  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>

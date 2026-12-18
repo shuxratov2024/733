@@ -1,11 +1,12 @@
 # 733.uz — Amir Shukhratov portfolio
 
-Three.js'da yasalgan kichik Xorazm shahri: har bir bino bitta loyiha, mehmon taksini haydab loyihalarni ochadi.
+Bitta ekran, bitta shrift, bitta rang. Markazda ignalardan iborat 3D devor (three.js):
+ignalar joyidan siljimaydi, faqat oldinga chiqib, har bo'limning rasmini hosil qiladi.
 
-- `src/city.js` — 3D shahar, taksi, kun va tun
-- `src/i18n.js` — barcha matnlar: English (asosiy), Русский, O'zbek
-- `src/main.js` — panel, haydash, Telegram xabarini yig'ish, Swaply holati
-- `server.js` — `dist/` ni beradi, `/api/status` Swaply ishlayotganini tekshiradi
+- `src/pins.js` — devor va rasmlar (`RELIEFS`, `WORDS`)
+- `src/i18n.js` — matnlar: English (asosiy), Русский, O'zbek
+- `src/main.js` — bo'limlar, klaviatura, so'z terish
+- `server.js` — `dist/` ni beradi
 
 ## Ishga tushirish
 

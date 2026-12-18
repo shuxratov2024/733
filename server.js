@@ -36,18 +36,6 @@ function send(res, status, body, headers = {}) {
 }
 const json = (res, status, obj) => send(res, status, JSON.stringify(obj), { 'Content-Type': 'application/json; charset=utf-8' });
 
-// Is Swaply answering? Checked at most once a minute, whatever the traffic.
-let statusCache = { at: 0, value: null };
-function swaplyStatus() {
-  if (Date.now() - statusCache.at < 60_000) return statusCache.value;
-  const started = performance.now();
-  const value = fetch('https://swaply.uz/', { method: 'HEAD', signal: AbortSignal.timeout(5000) })
-    .then((r) => ({ up: r.status < 500, ms: Math.round(performance.now() - started) }))
-    .catch(() => ({ up: false }));
-  statusCache = { at: Date.now(), value };
-  return value;
-}
-
 async function serveStatic(req, res) {
   const url = new URL(req.url, 'http://x');
   let rel = decodeURIComponent(url.pathname);
@@ -77,7 +65,6 @@ async function serveStatic(req, res) {
 const server = http.createServer(async (req, res) => {
   try {
     if (req.url === '/api/health') return json(res, 200, { ok: true });
-    if (req.url === '/api/status') return json(res, 200, { swaply: await swaplyStatus() });
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
     return await serveStatic(req, res);
   } catch (err) {
