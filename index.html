@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amir Shukhratov, full-stack JavaScript developer</title>
   <meta name="description" content="Amir Shukhratov, full-stack JavaScript developer from Urgench, Uzbekistan. Telegram bots, API integrations, business automation and web platforms." />
-  <meta name="theme-color" content="#d9dddb" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="Amir Shukhratov, full-stack JavaScript developer" />
   <meta property="og:description" content="Telegram bots, API integrations and web platforms." />
   <meta property="og:url" content="https://733.uz" />
@@ -18,68 +18,53 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <h1><a href="/" data-to="home">Amir Shukhratov</a></h1>
+  <header>
+    <a href="#home">Amir Shukhratov</a>
+    <div class="langs" role="group" data-i18n-aria="nav.lang" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English">Eng</button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">Рус</button>
+      <button type="button" data-lang="uz" lang="uz" aria-label="Oʻzbekcha">Oʻzb</button>
+    </div>
+  </header>
 
-  <div class="langs" role="group" data-i18n-aria="nav.lang" aria-label="Language">
-    <button type="button" data-lang="en">En</button>
-    <button type="button" data-lang="ru">Ру</button>
-    <button type="button" data-lang="uz">Oʻz</button>
-  </div>
+  <canvas id="stage" role="img" data-i18n-aria="stage.label" aria-label="A 3D object that changes as you scroll: the number 733, a taxi, two people swapping books, a document, a laptop, a chat bubble"></canvas>
 
-  <div class="stage"><canvas id="wall" role="img" data-i18n-aria="wall.label" aria-label="A wall of pins that shows a picture of the current section in relief"></canvas></div>
-
-  <nav class="index" data-i18n-aria="nav.label" aria-label="Sections">
-    <a href="#pegas" data-to="pegas">Park Pegas</a>
-    <a href="#swaply" data-to="swaply">Swaply</a>
-    <a href="#vision" data-to="vision">Auto-Reg Vision</a>
-    <a href="#about" data-to="about" data-i18n="nav.about">About</a>
-    <a href="#contact" data-to="contact" data-i18n="nav.contact">Contact</a>
-  </nav>
-
-  <main class="views" aria-live="polite">
-    <section class="view on" id="home" data-view>
-      <p data-i18n="home.text">Full-stack JavaScript developer from Urgench. I build Telegram bots, API integrations and web platforms.</p>
-      <div class="side">
-        <p class="type" data-i18n="home.type">Type any word and the pins will spell it.</p>
-        <p class="touch" data-i18n="home.touch">Touch the pins. Swipe to see the next picture.</p>
-      </div>
-    </section>
-    <section class="view" id="pegas" data-view>
-      <h2 class="sr">Park Pegas</h2>
-      <p data-i18n="pegas.text">Software that runs a taxi fleet. A driver pays through Paynet, the balance is topped up in Yandex Fleet, and a message arrives in Telegram. No operator in between.</p>
-      <p class="side">Node.js, Yandex Fleet, Paynet, Telegram</p>
-    </section>
-    <section class="view" id="swaply" data-view>
-      <h2 class="sr">Swaply</h2>
-      <p data-i18n="swaply.text">A place where people trade skills instead of money: I teach you design, you teach me English. I built the site, the API and the admin panel.</p>
-      <div class="side">
-        <p>Next.js, React, Node.js, MongoDB</p>
-        <a href="https://swaply.uz" target="_blank" rel="noopener">swaply.uz</a>
-      </div>
-    </section>
-    <section class="view" id="vision" data-view>
-      <h2 class="sr">Auto-Reg Vision</h2>
-      <p data-i18n="vision.text">Registers taxi drivers from a photo of their documents. Google Cloud Vision reads the text and the data goes straight into Yandex.</p>
-      <p class="side">React, Google Cloud Vision</p>
-    </section>
-    <section class="view" id="about" data-view>
-      <h2 class="sr" data-i18n="nav.about">About</h2>
-      <p data-i18n="about.text">I write the code, connect the outside services, put it on a Linux server and look after it once it is live. This site runs on that same server.</p>
-      <p class="side">Node.js, Express, MongoDB, React, Next.js, Three.js, Nginx, PM2</p>
-    </section>
-    <section class="view" id="contact" data-view>
-      <h2 class="sr" data-i18n="nav.contact">Contact</h2>
-      <p data-i18n="contact.text">Telegram is the quickest way to reach me.</p>
-      <ul class="side">
-        <li><a href="https://t.me/ash919" target="_blank" rel="noopener">Telegram</a></li>
+  <main>
+    <section id="home"><div>
+      <h1 data-i18n="home.title">Hi, I'm Amir. I make websites and Telegram bots.</h1>
+      <p data-i18n="home.text">I live in Urgench, Uzbekistan. My programs do routine work, so people don't have to.</p>
+      <a class="go" href="#pegas" data-i18n="home.go">See my work</a>
+    </div></section>
+    <section id="pegas"><div>
+      <h2 data-i18n="pegas.title">A taxi driver pays, and the balance tops up by itself.</h2>
+      <p data-i18n="pegas.text">This is Park Pegas, my program for a taxi company. The driver pays through Paynet, the money appears in Yandex, and a message arrives in Telegram. Nobody does it by hand.</p>
+    </div></section>
+    <section id="swaply"><div>
+      <h2 data-i18n="swaply.title">People teach each other, without money.</h2>
+      <p data-i18n="swaply.text">On Swaply you teach someone design, and they teach you English. I built the whole site.</p>
+      <a class="go" href="https://swaply.uz" target="_blank" rel="noopener" data-i18n="swaply.go">Open swaply.uz</a>
+    </div></section>
+    <section id="vision"><div>
+      <h2 data-i18n="vision.title">One photo, and the driver is registered.</h2>
+      <p data-i18n="vision.text">You take a photo of the documents. The program reads the name and numbers and sends them to Yandex. No typing.</p>
+    </div></section>
+    <section id="about"><div>
+      <h2 data-i18n="about.title">I stay with the project after it opens.</h2>
+      <p data-i18n="about.text">I write the program, put it on the internet and make sure it keeps working. I work with JavaScript, Node.js and React.</p>
+    </div></section>
+    <section id="contact"><div>
+      <h2 data-i18n="contact.title">Have an idea? Write to me.</h2>
+      <p data-i18n="contact.text">I answer fastest in Telegram.</p>
+      <a class="go" href="https://t.me/ash919" target="_blank" rel="noopener" data-i18n="contact.go">Write in Telegram</a>
+      <ul data-i18n-aria="nav.links" aria-label="Other links">
+        <li><a href="https://www.linkedin.com/in/amir-shukhratov" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/shuxratov2024" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://x.com/uzb666" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://www.linkedin.com/in/amir-shukhratov" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
-    </section>
+    </div></section>
   </main>
 
   <script type="module" src="/src/main.js"></script>

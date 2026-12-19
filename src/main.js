@@ -1,60 +1,37 @@
 import './style.css';
 import { initI18n } from './i18n.js';
-import { createWall } from './pins.js';
+import { createStage } from './stage.js';
 
 initI18n();
 
-const ORDER = ['home', 'pegas', 'swaply', 'vision', 'about', 'contact'];
-let current = 'home', wall = null;
-
-const fromHash = () => (ORDER.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
-
-function show(id) {
-  current = id;
-  document.querySelectorAll('[data-view]').forEach((v) => v.classList.toggle('on', v.id === id));
-  document.querySelectorAll('[data-to]').forEach((a) => {
-    if (a.dataset.to === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-  });
-  wall?.show(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sections = [...document.querySelectorAll('main > section')];
+const texts = sections.map((s) => s.firstElementChild);
+const narrow = matchMedia('(max-width: 760px)');
+let stage = null;
+try { stage = createStage(document.getElementById('stage'), reduced); } catch (err) {
+  console.warn('WebGL is unavailable:', err);
+  document.documentElement.classList.add('flat');
 }
-function go(id) {
-  if (id !== current) history.pushState(null, '', id === 'home' ? location.pathname + location.search : `#${id}`);
-  show(id);
+
+// Where the page is: 0 = middle of the first section, 1 = middle of the second …
+function progress() {
+  const mid = innerHeight / 2;
+  const at = sections.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2 - mid; });
+  if (at[0] >= 0) return 0;
+  for (let i = 1; i < at.length; i++) if (at[i] > 0) return i - at[i] / (at[i] - at[i - 1]);
+  return at.length - 1;
 }
-const step = (d) => go(ORDER[(ORDER.indexOf(current) + d + ORDER.length) % ORDER.length]);
-
-try { wall = createWall(document.getElementById('wall'), step); } catch (err) { console.warn('WebGL is unavailable:', err); }
-show(fromHash());
-
-document.querySelectorAll('[data-to]').forEach((a) => a.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
-  go(a.dataset.to);
-}));
-addEventListener('popstate', () => show(fromHash()));
-
-// Wheel: one notch, one picture (unless the page itself needs to scroll)
-let rest = 0;
-addEventListener('wheel', (e) => {
-  if (e.ctrlKey || document.documentElement.scrollHeight > innerHeight + 2) return;
-  const now = performance.now();
-  const quiet = now - rest > 180;
-  rest = now;
-  if (quiet && Math.abs(e.deltaY) > 3) step(Math.sign(e.deltaY));
-}, { passive: true });
-
-// Arrows step through the pictures; letters are spelled by the pins
-let word = '', timer = 0;
-addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { word = ''; step(1); return; }
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { word = ''; step(-1); return; }
-  if (e.key === 'Backspace') word = word.slice(0, -1);
-  else if (e.key === 'Escape') word = '';
-  else if (/^[\p{L}\p{N}!?.'’]$/u.test(e.key)) word = (word + e.key).slice(-10);
-  else return;
-  clearTimeout(timer);
-  if (!word) { wall?.show(current); return; }
-  wall?.spell(word);
-  timer = setTimeout(() => { word = ''; wall?.show(current); }, 5000);
-});
+let queued = false;
+function update() {
+  queued = false;
+  const p = progress();
+  stage?.goTo(p);
+  // The text you are reading is dark, the one that is leaving or arriving is paler
+  texts.forEach((el, i) => { el.style.opacity = reduced || narrow.matches ? '' : 1 - 0.8 * Math.min(1, Math.max(0, (Math.abs(i - p) - 0.28) / 0.3)); });
+}
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+addEventListener('scroll', queue, { passive: true });
+new ResizeObserver(queue).observe(document.body);
+addEventListener('resize', queue);
+update();

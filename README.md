@@ -1,11 +1,11 @@
 # 733.uz — Amir Shukhratov portfolio
 
-Bitta ekran, bitta shrift, bitta rang. Markazda ignalardan iborat 3D devor (three.js):
-ignalar joyidan siljimaydi, faqat oldinga chiqib, har bo'limning rasmini hosil qiladi.
+Oq fon, yirik yozuv, bitta 3D buyum (three.js). Sahifa aylantirilganda o'sha bloklar
+qayta yig'iladi: 733, taksi, kitob almashayotgan odamlar, hujjat, noutbuk, xabar.
 
-- `src/pins.js` — devor va rasmlar (`RELIEFS`, `WORDS`)
+- `src/shapes.js` — har bir rasm qaysi bloklardan iboratligi
+- `src/stage.js` — 3D sahna, scroll bo'yicha o'tishlar
 - `src/i18n.js` — matnlar: English (asosiy), Русский, O'zbek
-- `src/main.js` — bo'limlar, klaviatura, so'z terish
 - `server.js` — `dist/` ni beradi
 
 ## Ishga tushirish
