@@ -1,4 +1,4 @@
-:root { --ink: #1b1e23; --text: #3d434b; --yellow: #ffb90f; --pad: clamp(20px, 5vw, 88px); --head: 76px; }
+:root { --ink: #11301e; --text: #3a5044; --green: #1f6b3a; --pad: clamp(20px, 5vw, 88px); --head: 76px; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: #fff; color: var(--ink); font: 400 clamp(1.1875rem, 1rem + .6vw, 1.5rem)/1.55 'Onest', system-ui, sans-serif; }
@@ -12,8 +12,8 @@ header {
 header > a { font-weight: 700; text-decoration: none; }
 .langs { display: flex; gap: 4px; }
 .langs button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
-.langs button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
-.langs [aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
+.langs button:not([aria-pressed='true']):hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
+.langs [aria-pressed='true'] { background: var(--green); color: #fff; }
 
 #stage { position: fixed; z-index: 1; top: var(--head); right: 0; width: 54vw; height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); pointer-events: none; }
 
@@ -22,11 +22,11 @@ section:first-child, section:last-child { min-height: 100vh; min-height: 100svh;
 section > div { position: relative; z-index: 2; max-width: min(42vw, 620px); }
 h1, h2 { font-size: clamp(1.9rem, 1rem + 2.7vw, 3.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 p { margin-top: 1em; color: var(--text); text-wrap: pretty; }
-.go { display: inline-block; margin-top: 1.4em; padding: .7em 1.3em; border-radius: 14px; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none; }
+.go { display: inline-block; margin-top: 1.4em; padding: .7em 1.3em; border-radius: 14px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
 .go:hover { background: var(--ink); color: #fff; }
 ul { margin-top: 1em; list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.4em; }
 ul a { display: inline-block; padding: .4em 0; text-underline-offset: .3em; text-decoration-thickness: 2px; }
-ul a:hover { text-decoration-color: var(--yellow); text-decoration-thickness: 4px; }
+ul a:hover { text-decoration-color: var(--green); text-decoration-thickness: 4px; }
 
 /* Phone: the picture stays on top, the text goes by under it */
 @media (max-width: 760px) {

@@ -1,6 +1,6 @@
 # 733.uz — Amir Shukhratov portfolio
 
-Oq fon, yirik yozuv, bitta 3D buyum (three.js). Sahifa aylantirilganda o'sha bloklar
+O'rmon yashili va oq, yirik yozuv, bitta 3D buyum (three.js). Sahifa aylantirilganda o'sha bloklar
 qayta yig'iladi: 733, taksi, kitob almashayotgan odamlar, hujjat, noutbuk, xabar.
 
 - `src/shapes.js` — har bir rasm qaysi bloklardan iboratligi
