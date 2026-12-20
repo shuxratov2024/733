@@ -1,37 +1,67 @@
 import * as THREE from 'three';
-import { SHAPES, COUNT } from './shapes.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const FIT = { w: 7.4, h: 5.9 };   // space a picture needs, in scene units
-const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+// One closed ribbon, green on one side and white on the other.
+// Every section only bends and turns it a little; nothing breaks apart.
+//   x, y: how long it is · fold: depth of the saddle · wave: ripple · twist: extra twist · w: width · r: rotation
+const POSES = [
+  { x: 2.15, y: 2.15, fold: 0.35, wave: 0.0, twist: 0.0, w: 1.5, r: [-0.35, 0.45, 0.0] },
+  { x: 2.6, y: 1.6, fold: 0.7, wave: 0.1, twist: 0.5, w: 1.35, r: [-0.7, 1.0, 0.35] },
+  { x: 2.0, y: 2.3, fold: 1.15, wave: 0.0, twist: 0.2, w: 1.3, r: [-0.4, 1.9, 0.75] },
+  { x: 2.35, y: 1.9, fold: 0.3, wave: 0.35, twist: 0.75, w: 1.25, r: [-0.9, 2.7, 0.9] },
+  { x: 1.8, y: 2.4, fold: 0.8, wave: 0.2, twist: 0.35, w: 1.45, r: [-0.5, 3.5, 1.2] },
+  { x: 2.25, y: 2.25, fold: 0.0, wave: 0.0, twist: 0.0, w: 1.0, r: [-0.3, 4.1, 1.57] },
+];
+const LONG = 260, ROUND = 28, THICK = 0.13, SPACE = 6.5;
+const mix = THREE.MathUtils.lerp;
 
-// One block with soft edges. The shader gives every copy its own size without stretching the edges.
-function blockGeometry(seg = 13) {
-  const g = new THREE.BoxGeometry(1, 1, 1, seg, seg, seg);
-  const pos = g.attributes.position, side = new Float32Array(pos.count * 3), v = new THREE.Vector3();
-  for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i);
-    const s = [Math.sign(v.x), Math.sign(v.y), Math.sign(v.z)];
-    side.set(s, i * 3);
-    v.set(v.x - s[0] * 0.5 / seg, v.y - s[1] * 0.5 / seg, v.z - s[2] * 0.5 / seg).normalize();
-    pos.setXYZ(i, v.x, v.y, v.z);
+function poseAt(p) {
+  const i = Math.min(POSES.length - 2, Math.floor(p)), f = Math.min(1, p - i), a = POSES[i], b = POSES[i + 1];
+  const t = mix(f, f * f * (3 - 2 * f), 0.7);   // rests a little at each section, never stops dead
+  const out = { r: a.r.map((v, n) => mix(v, b.r[n], t)) };
+  for (const k of ['x', 'y', 'fold', 'wave', 'twist', 'w']) out[k] = mix(a[k], b[k], t);
+  return out;
+}
+
+function createRibbon() {
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(LONG * ROUND * 3), col = new Float32Array(LONG * ROUND * 3), index = [];
+  const green = new THREE.Color('#17693a'), white = new THREE.Color('#bfd2c6');
+  for (let i = 0; i < LONG; i++) for (let j = 0; j < ROUND; j++) {
+    (j > 0 && j < ROUND / 2 ? white : green).toArray(col, (i * ROUND + j) * 3);
+    const a = i * ROUND + j, b = ((i + 1) % LONG) * ROUND + j, c = ((i + 1) % LONG) * ROUND + (j + 1) % ROUND, d = i * ROUND + (j + 1) % ROUND;
+    index.push(a, b, d, b, c, d);
   }
-  g.setAttribute('aSide', new THREE.BufferAttribute(side, 3));
-  return g;
-}
-function soften(material) {
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 aSide; attribute vec4 aSize;')
-      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normalize(position / max(min(vec3(aSize.w), aSize.xyz), vec3(1e-4)));')
-      .replace('#include <begin_vertex>', 'vec3 soft = min(vec3(aSize.w), aSize.xyz);\nvec3 transformed = aSide * (aSize.xyz - soft) + position * soft;');
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(index);
+  // Cross-section: a flat bar with round edges
+  const bar = Array.from({ length: ROUND }, (_, j) => {
+    const a = j / ROUND * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    return [c, Math.sign(s) * Math.abs(s) ** 0.45];
+  });
+  const P = new THREE.Vector3(), T = new THREE.Vector3(), N = new THREE.Vector3(), B = new THREE.Vector3();
+  const path = (o, u, v) => v.set(Math.cos(u) * o.x, Math.sin(u) * o.y, Math.sin(u * 2) * o.fold + Math.sin(u * 3) * o.wave);
+  g.bend = (o) => {
+    for (let i = 0; i < LONG; i++) {
+      const u = i / LONG * Math.PI * 2;
+      path(o, u + 0.005, T).sub(path(o, u - 0.005, P)).normalize();
+      path(o, u, P);
+      N.set(Math.cos(u), Math.sin(u), 0).addScaledVector(T, -(Math.cos(u) * T.x + Math.sin(u) * T.y)).normalize();
+      B.crossVectors(T, N);
+      const a = u + o.twist * Math.sin(u * 2), ca = Math.cos(a), sa = Math.sin(a);
+      for (let j = 0; j < ROUND; j++) {
+        const wide = bar[j][0] * o.w / 2, thin = bar[j][1] * THICK / 2;
+        const n = wide * ca - thin * sa, b = wide * sa + thin * ca, k = (i * ROUND + j) * 3;
+        pos[k] = P.x + N.x * n + B.x * b;
+        pos[k + 1] = P.y + N.y * n + B.y * b;
+        pos[k + 2] = P.z + N.z * n + B.z * b;
+      }
+    }
+    g.attributes.position.needsUpdate = true;
+    g.computeVertexNormals();
   };
-  return material;
-}
-
-// Same number of blocks in every picture: spare ones wait, at zero size, inside a visible one
-function pose(index, u) {
-  const list = SHAPES[index](u);
-  return Array.from({ length: COUNT }, (_, i) => list[i] ?? { ...list[i % list.length], s: [0, 0, 0], round: 0 });
+  return g;
 }
 
 export function createStage(canvas, reduced) {
@@ -40,70 +70,43 @@ export function createStage(canvas, reduced) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(26, 1, 1, 60);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#d5d9de', 2.3));
-  const sun = new THREE.DirectionalLight('#ffffff', 2.2);
-  sun.position.set(-4, 9, 7);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
+  pmrem.dispose();
+  const camera = new THREE.PerspectiveCamera(24, 1, 1, 60);
+  const sun = new THREE.DirectionalLight('#ffffff', 1.9);
+  sun.position.set(-4, 6, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 26 });
-  sun.shadow.normalBias = 0.04;
-  sun.shadow.radius = 5;
+  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 22 });
+  sun.shadow.normalBias = 0.05;
+  sun.shadow.radius = 6;
   scene.add(sun);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.1 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -2.11;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  const geometry = blockGeometry();
-  const size = new THREE.InstancedBufferAttribute(new Float32Array(COUNT * 4), 4);
-  geometry.setAttribute('aSize', size);
-  const mesh = new THREE.InstancedMesh(geometry, soften(new THREE.MeshStandardMaterial({ roughness: 0.55 })), COUNT);
-  mesh.customDepthMaterial = soften(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }));
-  mesh.castShadow = mesh.receiveShadow = true;
-  mesh.frustumCulled = false;
-  const object = new THREE.Group();
-  object.add(mesh);
-  scene.add(object);
-
-  const M = new THREE.Matrix4(), P = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
-  const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E = new THREE.Euler(), C = new THREE.Color(), C2 = new THREE.Color();
-  const mix = THREE.MathUtils.lerp;
+  const geometry = createRibbon();
+  const ribbon = new THREE.Mesh(geometry, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, specularIntensity: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.35 }));
+  ribbon.castShadow = ribbon.receiveShadow = true;
+  ribbon.frustumCulled = false;
+  scene.add(ribbon);
 
   // p: 0 is the first section, 1 the second, 1.5 is halfway between the second and the third
-  function draw(p) {
-    const i = Math.min(SHAPES.length - 1, Math.floor(p)), j = Math.min(SHAPES.length - 1, i + 1), f = p - i;
-    const from = pose(i, f), to = pose(j, f - 1);
-    for (let n = 0; n < COUNT; n++) {
-      const a = from[n], z = to[n];
-      const t = smooth((f - 0.26 - (n * 7 % COUNT) / COUNT * 0.16) / 0.32), lift = Math.sin(Math.PI * t);
-      P.set(mix(a.p[0], z.p[0], t), mix(a.p[1], z.p[1], t) + lift * 0.25, mix(a.p[2], z.p[2], t) + lift * ((n % 3) - 1) * 1.1);
-      Q.setFromEuler(E.set(...a.r)).slerp(Q2.setFromEuler(E.set(...z.r)), t);
-      mesh.setMatrixAt(n, M.compose(P, Q, ONE));
-      size.setXYZW(n, mix(a.s[0], z.s[0], t) / 2, mix(a.s[1], z.s[1], t) / 2, mix(a.s[2], z.s[2], t) / 2, mix(a.round, z.round, t));
-      mesh.setColorAt(n, C.set(a.c).lerp(C2.set(z.c), t));
-    }
-    mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = size.needsUpdate = true;
-    // Each picture turns from one side to the other while its section goes by
-    const turn = -0.42 + (f < 0.5 ? f : f - 1) * 0.9 * (1 - smooth((Math.abs(f - 0.5) < 0.24 ? 0.24 - Math.abs(f - 0.5) : 0) / 0.24));
-    object.rotation.set(tilt.y * 0.12, turn + tilt.x * 0.22, 0);
-    renderer.render(scene, camera);
-  }
-
-  let target = 0, now = null, last = 0, frame = 0;
+  let target = 0, now = null, last = 0, frame = 0, calm = 0;
   const aim = { x: 0, y: 0 }, tilt = { x: 0, y: 0 };
   function tick(time) {
-    const k = reduced ? 1 : 1 - Math.exp(-Math.min(0.05, (time - last) / 1000 || 0.016) * 9);
+    const dt = Math.min(0.05, (time - last) / 1000);
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 5);
     last = time;
     now = now === null ? target : now + (target - now) * k;
     tilt.x += (aim.x - tilt.x) * k;
     tilt.y += (aim.y - tilt.y) * k;
-    const moving = Math.abs(target - now) + Math.abs(aim.x - tilt.x) + Math.abs(aim.y - tilt.y) > 0.0008;
-    if (!moving) now = target;
-    draw(now);
-    frame = moving ? requestAnimationFrame(tick) : 0;
+    if (!reduced) calm += dt;
+    const o = poseAt(now);
+    geometry.bend(o);
+    // Left alone, it only breathes
+    ribbon.rotation.set(o.r[0] + tilt.y * 0.12 + Math.sin(calm * 0.5) * 0.05, o.r[1] + tilt.x * 0.18 + Math.sin(calm * 0.35) * 0.09, o.r[2]);
+    renderer.render(scene, camera);
+    frame = reduced ? 0 : requestAnimationFrame(tick);
   }
   const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
 
@@ -113,10 +116,7 @@ export function createStage(canvas, reduced) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const d = Math.max(FIT.h / 2 / half, FIT.w / 2 / half / camera.aspect) + 1;
-    camera.position.set(0, d * 0.2, d * 0.98);
-    camera.lookAt(0, -0.15, 0);
+    camera.position.z = SPACE / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect) + 1;
     camera.updateProjectionMatrix();
     wake();
   }
@@ -127,7 +127,6 @@ export function createStage(canvas, reduced) {
     addEventListener('pointermove', (e) => {
       aim.x = e.clientX / innerWidth * 2 - 1;
       aim.y = e.clientY / innerHeight * 2 - 1;
-      wake();
     }, { passive: true });
   }
   return { goTo(p) { target = reduced ? Math.round(p) : p; wake(); } };

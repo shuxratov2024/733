@@ -22,7 +22,7 @@ const dict = {
     'contact.go': "Write in Telegram",
     'nav.lang': "Language",
     'nav.links': "Other links",
-    'stage.label': "A 3D object that changes as you scroll: the number 733, a taxi, two people swapping books, a document, a laptop, a chat bubble",
+    'stage.label': "A green and white 3D ribbon that slowly turns and bends as you scroll",
   },
   ru: {
     'meta.title': 'Амир Шухратов, full-stack JavaScript разработчик',
@@ -44,7 +44,7 @@ const dict = {
     'contact.go': "Написать в Telegram",
     'nav.lang': "Язык",
     'nav.links': "Другие ссылки",
-    'stage.label': "3D-фигура меняется при прокрутке: число 733, такси, два человека обмениваются книгами, документ, ноутбук, сообщение",
+    'stage.label': "Зелёно-белая 3D-лента, которая плавно поворачивается и изгибается при прокрутке",
   },
   uz: {
     'meta.title': 'Amir Shukhratov, full-stack JavaScript dasturchi',
@@ -66,7 +66,7 @@ const dict = {
     'contact.go': "Telegramda yozish",
     'nav.lang': "Til",
     'nav.links': "Boshqa havolalar",
-    'stage.label': "Aylantirganda o'zgaradigan 3D shakl: 733 raqami, taksi, kitob almashayotgan ikki kishi, hujjat, noutbuk, xabar",
+    'stage.label': "Aylantirganda sekin burilib egiladigan yashil-oq 3D lenta",
   },
 };
 

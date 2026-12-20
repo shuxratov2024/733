@@ -1,10 +1,9 @@
 # 733.uz — Amir Shukhratov portfolio
 
-O'rmon yashili va oq, yirik yozuv, bitta 3D buyum (three.js). Sahifa aylantirilganda o'sha bloklar
-qayta yig'iladi: 733, taksi, kitob almashayotgan odamlar, hujjat, noutbuk, xabar.
+O'rmon yashili va oq, yirik yozuv, bitta 3D lenta (three.js). Sahifa aylantirilganda
+lenta silliq buriladi va egiladi.
 
-- `src/shapes.js` — har bir rasm qaysi bloklardan iboratligi
-- `src/stage.js` — 3D sahna, scroll bo'yicha o'tishlar
+- `src/stage.js` — lenta, har bo'limdagi holati (`POSES`), scroll harakati
 - `src/i18n.js` — matnlar: English (asosiy), Русский, O'zbek
 - `server.js` — `dist/` ni beradi
 
