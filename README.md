@@ -1,9 +1,9 @@
 # 733.uz — Amir Shukhratov portfolio
 
-O'rmon yashili va oq, yirik yozuv, bitta 3D lenta (three.js). Sahifa aylantirilganda
-lenta silliq buriladi va egiladi.
+O'rmon yashili va oq, yirik yozuv, 3D yo'q. Sahifalar scroll paytida birin-ketin
+ustma-ust siljib chiqadi, sarlavha so'zlari birma-bir to'qlashadi.
 
-- `src/stage.js` — lenta, har bo'limdagi holati (`POSES`), scroll harakati
+- `src/main.js` — scroll animatsiyalari
 - `src/i18n.js` — matnlar: English (asosiy), Русский, O'zbek
 - `server.js` — `dist/` ni beradi
 

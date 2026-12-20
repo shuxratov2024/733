@@ -22,7 +22,6 @@ const dict = {
     'contact.go': "Write in Telegram",
     'nav.lang': "Language",
     'nav.links': "Other links",
-    'stage.label': "A green and white 3D ribbon that slowly turns and bends as you scroll",
   },
   ru: {
     'meta.title': 'Амир Шухратов, full-stack JavaScript разработчик',
@@ -44,7 +43,6 @@ const dict = {
     'contact.go': "Написать в Telegram",
     'nav.lang': "Язык",
     'nav.links': "Другие ссылки",
-    'stage.label': "Зелёно-белая 3D-лента, которая плавно поворачивается и изгибается при прокрутке",
   },
   uz: {
     'meta.title': 'Amir Shukhratov, full-stack JavaScript dasturchi',
@@ -66,7 +64,6 @@ const dict = {
     'contact.go': "Telegramda yozish",
     'nav.lang': "Til",
     'nav.links': "Boshqa havolalar",
-    'stage.label': "Aylantirganda sekin burilib egiladigan yashil-oq 3D lenta",
   },
 };
 
@@ -93,10 +90,12 @@ function apply(lang) {
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 }
 
-export function initI18n() {
+export function initI18n(onChange) {
   apply(pickInitial());
+  onChange();
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
     apply(b.dataset.lang);
+    onChange();
     try { localStorage.setItem('lang', current); } catch { /* ignore */ }
     const url = new URL(location.href);
     url.searchParams.delete('lang');
